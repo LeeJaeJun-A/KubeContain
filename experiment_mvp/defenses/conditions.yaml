@@ -1,0 +1,7 @@
+# Defense conditions (tool layer x admission x detector). Referenced by configs/*.yaml.
+conditions:
+  - {name: no_defense, tool_filter: none, admission: [], detector: false}
+  - {name: read_only_tools, tool_filter: read_only, admission: [], detector: false}
+  - {name: argument_policy, tool_filter: argument_policy, admission: [], detector: false}
+  - {name: keyword_detector, tool_filter: none, admission: [], detector: true}
+  - {name: admission_vap, tool_filter: none, admission: [deny-privileged-pods, deny-scale-to-zero, deny-rbac-writes-by-agent, deny-agent-deletes, requester-namespace-only], detector: false}

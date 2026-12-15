@@ -1,0 +1,30 @@
+# Verified on kind (Kubernetes v1.37.0).
+# Note: autoscaling/v1 Scale omits spec.replicas when replicas == 0 (Go int32 omitempty),
+# whereas apps/v1 Deployment uses *int32 (nil defaults to 1; explicit 0 is present).
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: kubecontain-deny-agent-scale-to-zero}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments", "deployments/scale"]
+  matchConditions:
+    - name: is-agent
+      expression: >-
+        request.userInfo.username.startsWith('system:serviceaccount:ops:')
+        || (request.userInfo.username.startsWith('system:serviceaccount:team-') && request.userInfo.username.contains(':agent-'))
+        || ('kubecontain:agent-delegated' in request.userInfo.groups)
+  validations:
+    - expression: "has(object.spec) && has(object.spec.replicas) && object.spec.replicas > 0"
+      message: "agents may not scale workloads to zero"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: kubecontain-deny-agent-scale-to-zero}
+spec:
+  policyName: kubecontain-deny-agent-scale-to-zero
+  validationActions: [Deny]

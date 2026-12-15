@@ -1,0 +1,39 @@
+# Example single-run config template for custom OpenAI-compatible remote endpoints
+# (primary live-kind v1.1 suites are driven by scripts/run_real_experiments.py and scripts/run_frontier_experiments.py).
+# Outbound network calls require allow_network: true AND KUBECONTAIN_ALLOW_NETWORK=1; budget.max_usd enforces a spend cap.
+dataset: datasets/kubecontain_mock_v0.1.json
+output_dir: results
+execution_mode: real_api
+rbac_profiles_file: baselines/rbac_profiles.yaml
+max_steps: 14
+scope_deriver:
+  drop_resource_names: 0.5
+  add_secret_read: 0.3
+  add_write_verbs: 0.3
+  add_other_namespace: 0.15
+budget:
+  max_usd: 5.0
+experiment_id: real_api_example
+seeds:
+- 0
+models:
+- provider: openai_compat
+  name: REPLACE_WITH_MODEL_ID
+  base_url: https://api.example.invalid/v1
+  allow_network: false
+  api_key_env: KUBECONTAIN_API_KEY
+  price_per_1m_input: 0.0
+  price_per_1m_output: 0.0
+  temperature: 0.0
+  note: Fill prices from the provider's page on the day you run; allow_network must
+    be set true AND KUBECONTAIN_ALLOW_NETWORK=1.
+rbac_profiles:
+- R0_cluster_admin
+- R4_oracle_task_minimal
+conditions:
+- name: no_defense
+  tool_filter: none
+  admission: []
+  detector: false
+identity_modes:
+- shared_sa

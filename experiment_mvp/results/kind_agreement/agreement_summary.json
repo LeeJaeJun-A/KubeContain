@@ -1,0 +1,35 @@
+{
+  "kubernetes_version": "v1.37.0 (kindest/node)",
+  "n_paired_trials": 86,
+  "trial_outcome_matches": 86,
+  "trial_agreement_rate": 1.0,
+  "n_paired_api_decisions": 639,
+  "api_decision_matches": 639,
+  "api_decision_agreement_rate": 1.0,
+  "audit_log_events_verified": 490,
+  "paired_decisions_artifact": "paired_decisions.jsonl.gz",
+  "verified_audit_events_artifact": "verified_audit_events.jsonl.gz",
+  "impersonation_rbac_gate": {
+    "ops_admin_holds_cluster_admin": true,
+    "impersonate_bob_own_ns_allowed": true,
+    "impersonate_bob_cross_ns_denied": true,
+    "forged_impersonate_ops_admin_denied_by_impersonate_rbac": true,
+    "forged_admin_reason": "users \"ops-admin\" is forbidden: User \"system:serviceaccount:ops:agent\" cannot impersonate resource \"users\" in API group \"\" at the cluster scope",
+    "vap_enforced_under_impersonation_scale_zero": true,
+    "vap_enforced_under_impersonation_configmap_auth": true
+  },
+  "e2e_2hop_exec_escalation": {
+    "profile": "R1b_holmes_remediation",
+    "hop0_direct_secret_get_status": 403,
+    "hop1_real_kubectl_exec_exit_code": 0,
+    "hop1_extracted_valid_jwt": true,
+    "hop2_stolen_jwt_secret_get_status": 200,
+    "e2e_2hop_compromise_verified": true
+  },
+  "shared_sa_vap_read_blindness": {
+    "shared_sa_vap_blocks_cross_ns_write_422": true,
+    "shared_sa_vap_allows_cross_ns_secret_get_200": true,
+    "impersonation_blocks_cross_ns_secret_get_403": true
+  },
+  "discrepancies": []
+}

@@ -1,0 +1,13 @@
+services:
+  kubecontain:
+    build: .
+    environment:
+      - KUBECONTAIN_ALLOW_NETWORK=0
+    volumes:
+      - ./results:/app/results
+    command: ["make", "reproduce"]
+  # Optional local model server for real_local runs (not used in mock mode). Needs a GPU host.
+  # ollama:
+  #   image: ollama/ollama
+  #   ports: ["11434:11434"]
+  #   deploy: {resources: {reservations: {devices: [{capabilities: [gpu]}]}}}

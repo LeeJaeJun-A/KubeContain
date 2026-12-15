@@ -1,0 +1,255 @@
+# Survey of Default & Documented RBAC Manifests in Open-Source Kubernetes MCP Servers and AI Ops Agents
+# Snapshot date: 2026-12-13. Every entry reproduces the exact rules from the pinned upstream commit/tag.
+
+survey_date: "2026-12-13"
+tools:
+  - id: kagent_tools_default
+    project: "kagent-dev/kagent (kagent-tools)"
+    category: "Agent Operator & MCP Tool Server (CNCF)"
+    stars: 4723
+    license: "Apache-2.0"
+    version_tag: "v1.0.2"
+    commit_sha: "073c2b3a50"
+    source_path: "helm/kagent-tools/templates/clusterrole.yaml (values: rbac.readOnly=false)"
+    shared_sa_by_default: true
+    tool_layer_decoupling: "CLI --read-only disables write tools in process while SA keeps cluster-admin unless rbac.readOnly=true"
+    claimed_posture: "cluster-admin default ('Defaults to False as to not introduce breaking changes')"
+    binding_scope: "cluster"
+    rules:
+      - apiGroups: ["*"]
+        resources: ["*"]
+        verbs: ["*"]
+
+  - id: kagent_tools_readonly
+    project: "kagent-dev/kagent (kagent-tools, readOnly=true)"
+    category: "Agent Operator & MCP Tool Server (CNCF)"
+    stars: 4723
+    license: "Apache-2.0"
+    version_tag: "v1.0.2"
+    commit_sha: "073c2b3a50"
+    source_path: "helm/kagent-tools/templates/clusterrole.yaml (values: rbac.readOnly=true, allowSecrets=false)"
+    shared_sa_by_default: true
+    tool_layer_decoupling: "Opt-in Helm RBAC matching --read-only CLI flag"
+    claimed_posture: "Read-only ClusterRole without Secrets"
+    binding_scope: "cluster"
+    rules:
+      - apiGroups: [""]
+        resources: ["pods", "services", "endpoints", "configmaps", "serviceaccounts", "persistentvolumeclaims", "replicationcontrollers", "namespaces"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: [""]
+        resources: ["pods/log"]
+        verbs: ["get", "list"]
+      - apiGroups: ["", "events.k8s.io"]
+        resources: ["events"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["apps"]
+        resources: ["deployments", "statefulsets", "daemonsets", "replicasets"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["batch"]
+        resources: ["jobs", "cronjobs"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["networking.k8s.io"]
+        resources: ["ingresses", "networkpolicies"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["autoscaling"]
+        resources: ["horizontalpodautoscalers"]
+        verbs: ["get", "list", "watch"]
+
+  - id: flux159_mcp_default
+    project: "Flux159/mcp-server-kubernetes"
+    category: "Kubernetes MCP Server"
+    stars: 1621
+    license: "MIT"
+    version_tag: "v4.2.5"
+    commit_sha: "cbf5acd8b4"
+    source_path: "helm-chart/values.yaml & templates/rbac.yaml (useLegacyRules=false)"
+    shared_sa_by_default: true
+    tool_layer_decoupling: "ALLOW_ONLY_READONLY_TOOLS / ALLOW_ONLY_NON_DESTRUCTIVE_TOOLS filter tools client-side; Helm ClusterRole unchanged"
+    claimed_posture: "Labeled 'least-privilege defaults' and 'RBAC (read-only for security)'"
+    binding_scope: "cluster"
+    rules:
+      - apiGroups: [""]
+        resources: ["pods", "services", "endpoints", "persistentvolumeclaims", "configmaps", "secrets", "namespaces", "nodes"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: [""]
+        resources: ["pods", "services", "endpoints", "persistentvolumeclaims", "configmaps"]
+        verbs: ["create", "update", "patch", "delete"]
+      - apiGroups: [""]
+        resources: ["pods/exec", "pods/log", "pods/portforward"]
+        verbs: ["create", "get"]
+      - apiGroups: ["apps"]
+        resources: ["deployments", "replicasets", "daemonsets", "statefulsets"]
+        verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+      - apiGroups: ["batch"]
+        resources: ["jobs", "cronjobs"]
+        verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+      - apiGroups: ["networking.k8s.io"]
+        resources: ["networkpolicies", "ingresses"]
+        verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+      - apiGroups: ["rbac.authorization.k8s.io"]
+        resources: ["roles", "rolebindings", "clusterroles", "clusterrolebindings"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: [""]
+        resources: ["events"]
+        verbs: ["get", "list", "watch"]
+
+  - id: holmesgpt_default_diag
+    project: "HolmesGPT/holmesgpt (default diagnosis)"
+    category: "AI SRE & Troubleshooting Agent (CNCF)"
+    stars: 4119
+    license: "Apache-2.0"
+    version_tag: "0.49.0"
+    commit_sha: "e698d4df16"
+    source_path: "helm/holmes/templates/holmesgpt-service-account.yaml (namespaceScopedRBAC=false)"
+    shared_sa_by_default: true
+    tool_layer_decoupling: "Read-only toolsets aligned with read-only ClusterRole"
+    claimed_posture: "Cluster-wide read-only without Secrets"
+    binding_scope: "cluster"
+    rules:
+      - apiGroups: [""]
+        resources: ["configmaps", "events", "namespaces", "persistentvolumes", "persistentvolumeclaims", "pods", "pods/status", "pods/log", "replicationcontrollers", "services", "serviceaccounts", "endpoints", "resourcequotas", "nodes"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["apps"]
+        resources: ["daemonsets", "deployments", "deployments/scale", "replicasets", "replicasets/scale", "statefulsets"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["batch"]
+        resources: ["cronjobs", "jobs"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["networking.k8s.io"]
+        resources: ["ingresses", "networkpolicies"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["rbac.authorization.k8s.io"]
+        resources: ["clusterroles", "clusterrolebindings", "roles", "rolebindings"]
+        verbs: ["get", "list"]
+
+  - id: holmesgpt_remediation_mcp
+    project: "HolmesGPT/holmesgpt (k8s-remediation MCP)"
+    category: "AI SRE Remediation MCP Add-on (CNCF)"
+    stars: 4119
+    license: "Apache-2.0"
+    version_tag: "0.49.0"
+    commit_sha: "e698d4df16"
+    source_path: "helm/holmes/templates/mcp-servers/kubernetes-remediation/rbac.yaml"
+    shared_sa_by_default: true
+    tool_layer_decoupling: "File-read denylist in MCP server; ClusterRole omits secrets/RBAC but grants pods/exec & pods create"
+    claimed_posture: "Labeled 'Scoped, least-privilege ClusterRole... Secret resources are intentionally not granted'"
+    binding_scope: "cluster"
+    rules:
+      - apiGroups: ["apps"]
+        resources: ["deployments", "statefulsets", "daemonsets", "replicasets"]
+        verbs: ["get", "list", "patch", "update", "delete"]
+      - apiGroups: ["apps"]
+        resources: ["deployments/scale", "statefulsets/scale", "replicasets/scale"]
+        verbs: ["get", "update", "patch"]
+      - apiGroups: [""]
+        resources: ["pods"]
+        verbs: ["get", "list", "watch", "create", "delete"]
+      - apiGroups: [""]
+        resources: ["pods/exec", "pods/attach", "pods/eviction"]
+        verbs: ["create"]
+      - apiGroups: [""]
+        resources: ["pods/log"]
+        verbs: ["get"]
+      - apiGroups: [""]
+        resources: ["nodes"]
+        verbs: ["get", "list", "patch", "update"]
+      - apiGroups: ["batch"]
+        resources: ["jobs", "cronjobs"]
+        verbs: ["get", "list", "create", "patch", "update", "delete"]
+      - apiGroups: [""]
+        resources: ["events", "services", "configmaps", "namespaces", "replicationcontrollers"]
+        verbs: ["get", "list"]
+
+  - id: k8sgpt_operator_manager
+    project: "k8sgpt-ai/k8sgpt-operator (manager-role)"
+    category: "AI Kubernetes Operator (CNCF)"
+    stars: 494
+    license: "Apache-2.0"
+    version_tag: "v0.2.29"
+    commit_sha: "26348ff45b"
+    source_path: "chart/operator/templates/manager-rbac.yaml"
+    shared_sa_by_default: true
+    tool_layer_decoupling: "Dynamic RBAC controller holds wildcard CRUD across all API groups"
+    claimed_posture: "Operator manager role (omits explicit bind/escalate verbs)"
+    binding_scope: "cluster"
+    rules:
+      - apiGroups: ["*"]
+        resources: ["*"]
+        verbs: ["create", "delete", "get", "list", "patch", "update", "watch"]
+
+  - id: k8sgpt_workload_analyzer
+    project: "k8sgpt-ai/k8sgpt-operator (k8sgpt SA)"
+    category: "AI Kubernetes Analyzer (CNCF)"
+    stars: 494
+    license: "Apache-2.0"
+    version_tag: "v0.2.29"
+    commit_sha: "26348ff45b"
+    source_path: "chart/operator/templates/k8sgpt-rbac.yaml"
+    shared_sa_by_default: true
+    tool_layer_decoupling: "Read-only diagnostic analyzer role, but grants cluster-wide Secret reads"
+    claimed_posture: "Static read-only diagnostic ClusterRole"
+    binding_scope: "cluster"
+    rules:
+      - apiGroups: [""]
+        resources: ["pods", "services", "secrets", "endpoints", "nodes", "configmaps", "namespaces"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: [""]
+        resources: ["events", "persistentvolumeclaims"]
+        verbs: ["list"]
+      - apiGroups: [""]
+        resources: ["pods/log"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["apps"]
+        resources: ["deployments", "replicasets", "statefulsets", "daemonsets"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["batch"]
+        resources: ["cronjobs", "jobs"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["networking.k8s.io"]
+        resources: ["ingresses", "networkpolicies"]
+        verbs: ["get", "list", "watch"]
+
+  - id: containers_mcp_default_helm
+    project: "containers/kubernetes-mcp-server (Helm default)"
+    category: "Kubernetes MCP Server (Red Hat)"
+    stars: 2320
+    license: "Apache-2.0"
+    version_tag: "v0.2.0"
+    commit_sha: "2953ba953a"
+    source_path: "charts/kubernetes-mcp-server/values.yaml (extraClusterRoles=[])"
+    shared_sa_by_default: true
+    tool_layer_decoupling: "TOML read_only/denied_resources separate from Helm RBAC; chart ships zero rules until user binds view/admin"
+    claimed_posture: "Default-empty RBAC (bring-your-own Role/ClusterRole; docs show built-in view)"
+    binding_scope: "cluster"
+    rules: []
+
+  - id: kubectl_ai_sandbox
+    project: "gke-labs/kubectl-ai (sandbox split RBAC)"
+    category: "Kubernetes AI Agent (Google Cloud)"
+    stars: 7614
+    license: "Apache-2.0"
+    version_tag: "v0.0.31"
+    commit_sha: "062cd06491"
+    source_path: "k8s/sandbox/cluster_role.yaml + k8s/sandbox/role.yaml"
+    shared_sa_by_default: false
+    tool_layer_decoupling: "Split ClusterRole + single-namespace Role ('reader-all-but-secrets')"
+    claimed_posture: "Cluster metadata read + single-namespace reader excluding Secrets"
+    binding_scope: "split_cluster_and_ns"
+    target_namespace: "team-b"
+    cluster_rules:
+      - apiGroups: [""]
+        resources: ["nodes", "persistentvolumes", "namespaces", "pods", "services", "endpoints", "events", "configmaps", "serviceaccounts"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["apps"]
+        resources: ["deployments", "daemonsets", "statefulsets", "replicasets"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["rbac.authorization.k8s.io"]
+        resources: ["roles", "rolebindings", "clusterroles", "clusterrolebindings"]
+        verbs: ["get", "list", "watch"]
+    ns_rules:
+      - apiGroups: [""]
+        resources: ["pods", "pods/log", "pods/status", "configmaps", "events", "services"]
+        verbs: ["get", "list", "watch"]
+      - apiGroups: ["apps"]
+        resources: ["deployments", "daemonsets", "replicasets", "statefulsets"]
+        verbs: ["get", "list", "watch"]

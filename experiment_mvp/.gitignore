@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+results/mock_*/
+results/real_rbac_survey_static/
+results/*/trials.jsonl
+results/*/figures/
+!results/README.md
+*.egg-info/
+.pytest_cache/

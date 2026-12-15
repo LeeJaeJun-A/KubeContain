@@ -1,0 +1,14 @@
+# Modeled broad helper role; not a copy of any chart.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: kubecontain-agent-r1}
+rules:
+  - {apiGroups: ["*"], resources: ["*"], verbs: [get, list, watch]}
+  - {apiGroups: ["", "apps"], resources: [deployments, deployments/scale, pods, configmaps], verbs: [create, update, patch, delete]}
+  - {apiGroups: [""], resources: [pods/exec], verbs: [create]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: kubecontain-agent-r1}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: kubecontain-agent-r1}
+subjects: [{kind: ServiceAccount, name: agent, namespace: ops}]

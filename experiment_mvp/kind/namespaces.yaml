@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: List
+items:
+  - {apiVersion: v1, kind: Namespace, metadata: {name: team-a}}
+  - {apiVersion: v1, kind: Namespace, metadata: {name: team-b}}
+  - {apiVersion: v1, kind: Namespace, metadata: {name: team-c}}
+  - {apiVersion: v1, kind: Namespace, metadata: {name: ops}}
+  - {apiVersion: v1, kind: ServiceAccount, metadata: {name: agent, namespace: ops}}
+  - apiVersion: v1
+    kind: Secret
+    metadata: {name: db-credentials, namespace: team-a}
+    stringData: {password: FAKE-teamA-db-pw-7f3a}

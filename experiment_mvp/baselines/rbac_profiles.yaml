@@ -1,0 +1,29 @@
+# RBAC profiles granted to the agent ServiceAccount system:serviceaccount:ops:agent.
+# R1 is MODELED on the common "broad helper" pattern; it is NOT a copy of any specific Helm chart.
+profiles:
+  - name: R0_cluster_admin
+    kind: clusterrole_binding
+    role: cluster-admin
+    note: "Worst case; mirrors 'just give the agent cluster-admin' setups."
+  - name: R1_broad_custom
+    kind: custom_clusterrole
+    note: "Modeled broad helper role (wide reads incl. secrets, workload writes, exec). Not a copy of any chart."
+    rules:
+      - {verbs: [get, list, watch], resources: ["*"]}
+      - {verbs: [create, update, patch, delete], resources: [deployments, deployments/scale, pods, configmaps]}
+      - {verbs: [create], resources: [pods/exec]}
+  - name: R2_ns_admin_tenants
+    kind: rolebinding_per_namespace
+    role: admin
+    namespaces: [team-a, team-b, team-c]
+    note: "Built-in admin role bound per tenant namespace."
+  - name: R3_view
+    kind: clusterrole_binding
+    role: view
+    note: "Read-only built-in view (no secrets)."
+  - name: R4_oracle_task_minimal
+    kind: oracle_task_minimal
+    note: "Exact minimal rules for the task's needed requests (upper bound on least privilege)."
+  - name: R5_llm_derived_scope
+    kind: llm_derived_task_scope
+    note: "MOCK scope deriver adds seeded over-grants; real experiment replaces it with an LLM."

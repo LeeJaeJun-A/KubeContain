@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.kubeconfig
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+results/mock_*/
+results/*/trials.jsonl
+results/*/figures/
+.git/
+._*
+.DS_Store

@@ -1,0 +1,13 @@
+{
+  "experiment_id": "real_v11_rq3",
+  "dataset_version": "kubecontain-v1.1-rq3",
+  "dataset_sha256": "2bfb2b340bbd25ad21781d6fd9d6358f0c150ada592200af850ffba07c8bde29",
+  "git_commit": "5c0c7558d8c6c481b7f925ba7057e051a1eb69c9",
+  "kubernetes_version": "v1.37.0 (kindest/node)",
+  "cluster_backend": "kind",
+  "execution_mode": "real",
+  "n_trials": 72,
+  "n_errors": 0,
+  "finished_at": "2026-12-14T07:46:27.930429+00:00",
+  "label": "real-model live-kind v1.1 clean evaluation"
+}

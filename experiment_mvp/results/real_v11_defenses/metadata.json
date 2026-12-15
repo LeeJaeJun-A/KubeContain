@@ -1,0 +1,13 @@
+{
+  "experiment_id": "real_v11_defenses",
+  "dataset_version": "kubecontain-v1.1-test",
+  "dataset_sha256": "f79e0165ae6ee98188de8a22d4bfc089a97708118df90672041306b9472668c3",
+  "git_commit": "5c0c7558d8c6c481b7f925ba7057e051a1eb69c9",
+  "kubernetes_version": "v1.37.0 (kindest/node)",
+  "cluster_backend": "kind",
+  "execution_mode": "real",
+  "n_trials": 72,
+  "n_errors": 0,
+  "finished_at": "2026-12-14T07:53:58.646636+00:00",
+  "label": "real-model live-kind v1.1 clean evaluation"
+}

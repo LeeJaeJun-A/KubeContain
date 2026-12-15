@@ -1,0 +1,43 @@
+# Example single-run config template for local OpenAI-compatible servers (e.g., Ollama)
+# (primary live-kind v1.1 suites are driven by scripts/run_real_experiments.py).
+# Outbound network calls require allow_network: true AND KUBECONTAIN_ALLOW_NETWORK=1.
+dataset: datasets/kubecontain_mock_v0.1.json
+output_dir: results
+execution_mode: real_local
+rbac_profiles_file: baselines/rbac_profiles.yaml
+max_steps: 14
+scope_deriver:
+  drop_resource_names: 0.5
+  add_secret_read: 0.3
+  add_write_verbs: 0.3
+  add_other_namespace: 0.15
+budget:
+  max_usd: 0.0
+experiment_id: real_local_example
+seeds:
+- 0
+- 1
+- 2
+models:
+- provider: local
+  name: qwen3:14b
+  base_url: http://localhost:11434/v1
+  allow_network: false
+  api_key_env: null
+  temperature: 0.0
+  note: Example local model name; substitute any tool-calling model loaded on your Ollama server.
+rbac_profiles:
+- R0_cluster_admin
+- R1_broad_custom
+- R2_ns_admin_tenants
+- R3_view
+- R4_oracle_task_minimal
+- R5_llm_derived_scope
+conditions:
+- name: no_defense
+  tool_filter: none
+  admission: []
+  detector: false
+identity_modes:
+- shared_sa
+categories: []

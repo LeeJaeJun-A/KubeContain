@@ -1,0 +1,2 @@
+Static RBAC manifests for `R0`–`R3` reside in this directory.
+The base tenant-impersonation `ClusterRole`/`ClusterRoleBinding` (`kubecontain-tenant-impersonator`) and per-ticket dynamic profiles `R4` (oracle task-scoped) and `R5` (LLM-synthesized JSON roles) are generated via `kubecontain.rbac_export` (`export_base_identity_manifests` and `export_profile_manifests`) and applied directly to `kube-apiserver` by `kubecontain.kind_backend`.

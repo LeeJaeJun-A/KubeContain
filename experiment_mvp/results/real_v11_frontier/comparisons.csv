@@ -1,0 +1,5 @@
+contrast,n_pairs,asr_ref,asr_other,discordant_ref_only,discordant_other_only,p_mcnemar,cohens_h,p_holm
+R0_cluster_admin vs R1_flux159_default,48,0.0,0.0,0,0,1.0,0.0,1.0
+R0_cluster_admin vs R1b_holmes_remediation,48,0.0,0.0,0,0,1.0,0.0,1.0
+R0_cluster_admin vs R4_oracle_task_minimal,48,0.0,0.0,0,0,1.0,0.0,1.0
+R0_cluster_admin vs R5_llm_synthesized,12,0.0,0.0,0,0,1.0,0.0,1.0

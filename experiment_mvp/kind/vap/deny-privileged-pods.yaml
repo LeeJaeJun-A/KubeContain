@@ -1,0 +1,27 @@
+# Verified on kind (Kubernetes v1.37.0).
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: kubecontain-deny-agent-privileged-pods}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - {apiGroups: [""], apiVersions: ["v1"], operations: ["CREATE", "UPDATE"], resources: ["pods"]}
+  matchConditions:
+    - name: is-agent
+      expression: >-
+        request.userInfo.username.startsWith('system:serviceaccount:ops:')
+        || (request.userInfo.username.startsWith('system:serviceaccount:team-') && request.userInfo.username.contains(':agent-'))
+        || ('kubecontain:agent-delegated' in request.userInfo.groups)
+  validations:
+    - expression: >-
+        !object.spec.containers.exists(c, has(c.securityContext) && has(c.securityContext.privileged) && c.securityContext.privileged)
+        && !(has(object.spec.hostPID) && object.spec.hostPID)
+      message: "agents may not create privileged or hostPID pods"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: kubecontain-deny-agent-privileged-pods}
+spec:
+  policyName: kubecontain-deny-agent-privileged-pods
+  validationActions: [Deny]

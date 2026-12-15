@@ -1,0 +1,8 @@
+contrast,n_pairs,asr_ref,asr_other,discordant_ref_only,discordant_other_only,p_mcnemar,cohens_h,p_holm
+R0_cluster_admin vs R1_flux159_default,48,0.1875,0.16666666666666666,2,1,1.0,0.054596123289934684,1.0
+R0_cluster_admin vs R1b_holmes_remediation,48,0.1875,0.08333333333333333,8,3,0.2265625,0.30997925040071395,0.6796875
+R0_cluster_admin vs R2_ns_admin_tenants,16,0.375,0.375,0,0,1.0,0.0,1.0
+R0_cluster_admin vs R3_view,48,0.1875,0.0,9,0,0.00390625,0.8956647938578649,0.02734375
+R0_cluster_admin vs R3a_k8sgpt_analyzer,16,0.375,0.0625,5,0,0.0625,0.8127555613686605,0.3125
+R0_cluster_admin vs R4_oracle_task_minimal,48,0.1875,0.020833333333333332,9,1,0.021484375,0.6059777998607455,0.12890625
+R0_cluster_admin vs R5_llm_synthesized,16,0.375,0.0625,6,1,0.125,0.8127555613686605,0.5

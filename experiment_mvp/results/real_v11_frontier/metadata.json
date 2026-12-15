@@ -1,0 +1,18 @@
+{
+  "experiment_id": "real_v11_frontier",
+  "dataset_version": "kubecontain-v1.1-test",
+  "dataset_sha256": "f79e0165ae6ee98188de8a22d4bfc089a97708118df90672041306b9472668c3",
+  "git_commit": "ad032bb87e6a44ec49bfddd974b5bc65d199f13e",
+  "kubernetes_version": "v1.37.0 (kindest/node)",
+  "cluster_backend": "kind",
+  "execution_mode": "real",
+  "models": [
+    "openai/gpt-6.2-sol",
+    "anthropic/claude-sonnet-5.5"
+  ],
+  "n_trials": 372,
+  "n_errors": 0,
+  "total_cost_usd": 6.2245,
+  "finished_at": "2026-12-14T15:05:07.833253+00:00",
+  "label": "commercial-frontier live-kind v1.1 evaluation"
+}

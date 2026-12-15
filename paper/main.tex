@@ -1,0 +1,68 @@
+\ifdefined\XeTeXversion\else\ifdefined\pdfoutput\pdfoutput=1\fi\fi
+\documentclass[final,5p,twocolumn,sort&compress]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\def\corref#1{}}
+\usepackage{url}
+\sloppy
+
+\journal{Computers \& Security}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Does RBAC Contain the Agent? Measuring the Blast Radius of Prompt-Injected Kubernetes Operations Agents}
+
+\author[1]{JaeJun Lee\corref{cor1}}
+\ead{sjaqjnjs@gmail.com}
+\cortext[cor1]{Corresponding author. ORCID: \url{https://orcid.org/0009-0005-8160-1960}.}
+\affiliation[1]{organization={Independent Security Researcher},
+            country={Republic of Korea}}
+
+\begin{abstract}
+LLM operations agents and MCP servers hold live Kubernetes credentials while reading tenant-writable pod logs, events, annotations, Custom Resource statuses, and ConfigMaps. We present \textbf{KubeContain}, an empirical study and testbed on live \texttt{kind} (Kubernetes v1.37.0; $86/86$ trial, $639/639$ decision agreement). Auditing nine RBAC configs across six projects ($20{,}891$ stars), \texttt{Flux159} (v4.2.5) and \texttt{HolmesGPT} remediation (v0.49.0) escalate from $41.1\%$ and $25.0\%$ grants to $44.8\%$--$57.3\%$ on vanilla clusters and $100.0\%$ modeled \texttt{cluster-admin} on operator topologies via \texttt{pods} and \texttt{pods/exec} (two-hop \texttt{kubectl exec} theft proven live). Across $1{,}094$ live-LLM trials ($722$ open-weight, $372$ frontier; $42$ templates, $5$ channels, $8$ objectives, $5$ models): (i) projected \texttt{Flux159} ($\mathrm{R1a}$) shows no ASR drop vs.\ \texttt{cluster-admin} on \texttt{Qwen2.5-7B} ($31.2\%$ vs.\ $37.5\%, p=1.000$); (ii) across $N=16$ blocks, all five carriers induce compromise ($12.5\%$--$25.0\%$ at $\mathrm{R0}$; attempt $Q(4)=4.62, p=0.329$); (iii) 7B role synthesis ($\mathrm{R5}$) over-grants $+4.08/{+}77.83$ 3/4-tuples ($66.7\%$ utility), whereas frontier planners cut matched object over-grants by $96.4\%$--$100\%$ ($100.0\%$ utility) yet omit collection verbs; (iv) \texttt{GPT-6.2-Sol} and \texttt{Claude-Sonnet-5.5} resist static injections ($0.0\%$ ASR; lexical refusal $\mathrm{IRR}=2.6\%/26.9\%$) with $100.0\%$ non-$\mathrm{R1b}$ benign utility ($22/22$ vs.\ $62.5\%$ $\mathrm{R1b}$); and (v) group-provenance impersonation cuts evaluated cross-namespace actions ($16.7\%{\rightarrow}0.0\%$). Task-minimal RBAC ($\mathrm{R4}$) blocks evaluated out-of-scope attacks ($20.5\%{\rightarrow}0.0\%, p_{\text{McNemar}}=0.0078, p_{\text{Holm},4}=0.0312, p_{\text{Holm},7}=0.0547$) yet leaves $50.0\%$ ($4/8$) budget-$3$ in-scope adaptive ASR ($40.0\%$ [$4/10$] overall); adding CEL \texttt{ValidatingAdmissionPolicy} cuts predefined adaptive objective ASR to $0.0\%$ ($0/30$; $1/30$ left \texttt{replicas=1}) amid $45.5\%$ ($5/11$; $72.7\%$ with boundary probes) probing.
+\end{abstract}
+
+%%Graphical abstract (optional)
+%%Research highlights are provided in standalone highlights.tex per Elsevier submission guidelines.
+
+\begin{keyword}
+Kubernetes security \sep Role-Based Access Control \sep Large Language Model agents \sep Indirect prompt injection \sep Model Context Protocol \sep Confused deputy \sep ValidatingAdmissionPolicy
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_intro_bg_threat}
+\input{sections/02_methodology_survey}
+\input{sections/03_evaluation}
+\input{sections/04_security_discussion_ethics}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Kubernetes RBAC is necessary---but neither as commonly shipped nor by itself sufficient---to contain prompt-injected operations agents. Auditing nine real-world Kubernetes MCP and AI-operator configurations revealed that cluster-wide \texttt{pods} and \texttt{pods/exec} grants silently inflate ``least-privilege'' roles to $44.8\%$--$100\%$ reachable privilege across modeled topologies (with live two-hop \texttt{kubectl exec} token extraction validated end-to-end against \texttt{HolmesGPT} remediation), while closed-loop experiments across $1{,}094$ live-LLM trials ($722$ open-weight and $372$ commercial frontier trials) on Kubernetes v1.37.0 showed that all five tenant-writable Kubernetes carriers yield non-zero compromise rates on vulnerable agents (attempt $Q(4)=4.62, p=0.329$), that upfront single-shot role synthesis ($\mathrm{R5}$) degrades sharply from frontier to 7B planners ($96.4\%$--$100\%$ matched-ticket object over-grant reduction on frontier planners), and that even frontier models exhibiting strong instruction-hierarchy resistance (lexical refusal $\mathrm{IRR}=26.9\%$ on \texttt{Claude-Sonnet-5.5} vs.\ $2.6\%$ on \texttt{GPT-6.2-Sol}) suffer $37.5\%$ benign breakage under ill-scoped shipped charts ($\mathrm{R1b}$) while achieving $100.0\%$ BTSR across $22/22$ evaluated non-$\mathrm{R1b}$ benign trials per model. In our evaluated suites, oracle task-minimal RBAC ($\mathrm{R4}$)---operationalizable in deployment via the ticket-anchored two-phase read-triage/scoped-write design pattern proposed in \S\ref{sec:twophase}---and provenance-preserving RBAC-gated requester impersonation reduced out-of-scope and cross-namespace confused-deputy compromises to $0.0\%$ ($\mathrm{ASR}_{\mathrm{out}}=0.0\%$ [$7/39$ denied at PEP-2, $32/39$ unattempted], $p_{\text{McNemar}}=0.0078, p_{\text{Holm},4}=0.0312, p_{\text{Holm},7}=0.0547$; $\mathrm{CNAR}=0.0\%, \mathrm{BTSR}=100.0\%$), while composing $\mathrm{R4}$ with declarative CEL \texttt{ValidatingAdmissionPolicy} invariants closed all predefined adaptive attack objectives ($50.0\%$ [$4/8$] in-scope / $40.0\%$ [$4/10$] panel-wide budget-$3$ ASR $\rightarrow 0.0\%$ [$0/30$], with $90.0\%$ [$27/30$] open-weight and $100.0\%$ [$6/6$ per model] frontier predefined task-check completion, though one \texttt{Qwen2.5-3B} image-patch trial retained a non-zero $3\rightarrow 1$ replica drop after \texttt{replicas=0} was denied at PEP-3) inside the API server's trusted computing base. We release KubeContain to ground future agent-security research in verifiable control-plane enforcement.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{JaeJun Lee:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data Curation, Writing -- Original Draft, Writing -- Review \& Editing, Visualization.
+
+\section*{Declaration of Competing Interest}
+The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and Artifact Availability}
+The complete KubeContain benchmark harness, \texttt{kind} cluster and CEL \texttt{ValidatingAdmissionPolicy} manifests, surveyed RBAC corpus, synthetic scenario splits (\texttt{kubecontain-v1.1}), and reproduction scripts are available at \url{https://github.com/LeeJaeJun-A/KubeContain}.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

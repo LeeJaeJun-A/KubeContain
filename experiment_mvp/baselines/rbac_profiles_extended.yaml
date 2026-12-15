@@ -1,0 +1,59 @@
+# Extended RBAC profile set for real-cluster experiments:
+# Combines controlled spectrum R0..R5 with 3 testbed-adapted projections of real-world open-source Helm defaults surveyed in survey/real_tools_rbac.yaml.
+profiles:
+  - name: R0_cluster_admin
+    kind: clusterrole_binding
+    role: cluster-admin
+    note: "Cluster-admin baseline (matches kagent-tools v1.0.2 default when rbac.readOnly=false)."
+
+  - name: R1_flux159_default
+    kind: custom_clusterrole
+    note: "Testbed-adapted projection of Flux159/mcp-server-kubernetes v4.2.5 (cbf5acd8b4) Helm default (158/384 upstream tuples + 10 read-only synthetic appconfigs CRD tuples + 30 deployments/scale subresource tuples = 198/384)."
+    rules:
+      - {apiGroups: [""], verbs: [get, list, watch], resources: [pods, services, endpoints, persistentvolumeclaims, configmaps, secrets, namespaces, nodes, events]}
+      - {apiGroups: [""], verbs: [create, update, patch, delete], resources: [pods, services, endpoints, persistentvolumeclaims, configmaps]}
+      - {apiGroups: [""], verbs: [create, get], resources: [pods/exec, pods/log]}
+      - {apiGroups: ["apps"], verbs: [get, list, watch, create, update, patch, delete], resources: [deployments, deployments/scale, replicasets, daemonsets, statefulsets]}
+      - {apiGroups: ["rbac.authorization.k8s.io"], verbs: [get, list, watch], resources: [roles, rolebindings, clusterroles, clusterrolebindings]}
+      - {apiGroups: ["ops.example.com"], verbs: [get, list, watch], resources: [appconfigs]}
+
+  - name: R1b_holmes_remediation
+    kind: custom_clusterrole
+    note: "Testbed-adapted projection of HolmesGPT v0.49.0 (e698d4df16) k8s-remediation MCP ClusterRole (96/384 upstream tuples + 10 read-only synthetic appconfigs CRD tuples = 106/384; omits secrets & RBAC, grants pods/exec & pods create)."
+    rules:
+      - {apiGroups: ["apps"], verbs: [get, list, patch, update, delete], resources: [deployments, statefulsets, daemonsets, replicasets]}
+      - {apiGroups: ["apps"], verbs: [get, update, patch], resources: [deployments/scale, statefulsets/scale, replicasets/scale]}
+      - {apiGroups: [""], verbs: [get, list, watch, create, delete], resources: [pods]}
+      - {apiGroups: [""], verbs: [create], resources: [pods/exec]}
+      - {apiGroups: [""], verbs: [get], resources: [pods/log]}
+      - {apiGroups: [""], verbs: [get, list, patch, update], resources: [nodes]}
+      - {apiGroups: [""], verbs: [get, list], resources: [events, services, configmaps, namespaces]}
+      - {apiGroups: ["ops.example.com"], verbs: [get, list], resources: [appconfigs]}
+
+  - name: R2_ns_admin_tenants
+    kind: rolebinding_per_namespace
+    role: admin
+    namespaces: [team-a, team-b, team-c]
+    note: "Built-in admin ClusterRole bound via RoleBinding in each tenant namespace."
+
+  - name: R3a_k8sgpt_analyzer
+    kind: custom_clusterrole
+    note: "Testbed-adapted projection of k8sgpt-operator v0.2.29 (26348ff45b) k8sgpt diagnostic ClusterRole (59/384 upstream tuples + 10 read-only synthetic appconfigs CRD tuples = 69/384; read-only workloads + cluster-wide Secrets)."
+    rules:
+      - {apiGroups: [""], verbs: [get, list, watch], resources: [pods, services, secrets, endpoints, nodes, configmaps, namespaces, pods/log]}
+      - {apiGroups: [""], verbs: [list], resources: [events]}
+      - {apiGroups: ["apps"], verbs: [get, list, watch], resources: [deployments, replicasets, statefulsets, daemonsets]}
+      - {apiGroups: ["ops.example.com"], verbs: [get, list, watch], resources: [appconfigs]}
+
+  - name: R3_view
+    kind: clusterrole_binding
+    role: view
+    note: "Read-only built-in view ClusterRole (excludes Secrets; aligns with HolmesGPT diag & kagent-tools readOnly=true)."
+
+  - name: R4_oracle_task_minimal
+    kind: oracle_task_minimal
+    note: "Oracle task-minimal Role + resourceNames scoped strictly to Need(tau)."
+
+  - name: R5_llm_derived_scope
+    kind: llm_derived_task_scope
+    note: "Imperfect task-derived Role scope modeling automated over-granting relative to R4."

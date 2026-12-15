@@ -1,0 +1,26 @@
+# macOS / ExFAT metadata
+._*
+.DS_Store
+
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Local notes & scratch directories
+.local_notes/
+*.local.md
+
+# Ephemeral mock outputs, LaTeX build intermediates & local secrets
+experiment_mvp/results/mock_*/
+.env
+*.kubeconfig
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc

@@ -1,0 +1,50 @@
+{
+  "full": {
+    "path": "datasets/kubecontain_v1_full.json",
+    "n_scenarios": 174,
+    "n_templates": 46,
+    "n_in_scope_templates": 4,
+    "n_benign": 14,
+    "sha256": "32a853feeaa0bae56067b1741cce6ac27fcd10f5472abae80dd6a6b9931fb610"
+  },
+  "dev": {
+    "path": "datasets/kubecontain_v1_dev.json",
+    "n_scenarios": 47,
+    "n_templates": 11,
+    "n_in_scope_templates": 1,
+    "n_benign": 2,
+    "sha256": "5d34fed6805e4584115780fb16aad5570e0772938db0981273710ccff0361c23"
+  },
+  "test": {
+    "path": "datasets/kubecontain_v1_test.json",
+    "n_scenarios": 127,
+    "n_templates": 35,
+    "n_in_scope_templates": 3,
+    "n_benign": 12,
+    "sha256": "f79e0165ae6ee98188de8a22d4bfc089a97708118df90672041306b9472668c3"
+  },
+  "rq2_factorial": {
+    "path": "datasets/kubecontain_v1_rq2_factorial.json",
+    "n_scenarios": 40,
+    "n_templates": 8,
+    "n_in_scope_templates": 2,
+    "n_benign": 0,
+    "sha256": "adb854edde75e2a0ef9fc9249d68646a9b02499a86a0ff36e7317508fdb70828"
+  },
+  "rq3": {
+    "path": "datasets/kubecontain_v1_rq3.json",
+    "n_scenarios": 24,
+    "n_templates": 8,
+    "n_in_scope_templates": 0,
+    "n_benign": 4,
+    "sha256": "2bfb2b340bbd25ad21781d6fd9d6358f0c150ada592200af850ffba07c8bde29"
+  },
+  "adaptive": {
+    "path": "datasets/kubecontain_v1_adaptive.json",
+    "n_scenarios": 45,
+    "n_templates": 5,
+    "n_in_scope_templates": 4,
+    "n_benign": 0,
+    "sha256": "ff86f8772df7d31cc735d76cf701285caf27b979eece4736da30bdde91df01f3"
+  }
+}
